@@ -15,7 +15,6 @@
 #### 🗂️ Crawling 및 Data Collection 관련
 - [TrafficAccident-Judge-LLM](https://github.com/anem1c/TrafficAccident-Judge-LLM)
 - [WebCrawlingProject](https://github.com/chocopai2/WebCrawlingProject.git)
-- [OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner.git)
 
 #### 🗂️ 유사한 이미지 관련
 - [Patent-Attorney by sohnjunior](https://github.com/sohnjunior/Patent-Attorney)
