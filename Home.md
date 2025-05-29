@@ -1,19 +1,49 @@
-flowchart TD
-  %% 이미지 업로드 & 유사도 검색 흐름
-  subgraph IMG["📸 이미지 업로드 & 유사도 검색"]
-    direction LR
-    A[🖥️ 클라이언트<br/>이미지 선택 후 업로드] --> B[/upload_image<br/>엔드포인트/]
-    B --> C[📂 저장: static/uploads/<br/>input.jpg]
-    C --> D[🔍 img_model<br/>search_similar()]
-    D --> E[🤖 ChatGPT 요약<br/>(gpt-3.5-turbo)]
-    E --> F[🖥️ 클라이언트<br/>결과 표시]
-  end
+# 📑 프로젝트 개요
 
-  %% 텍스트 질문 & 응답 흐름
-  subgraph QA["💬 텍스트 질문 & 응답"]
-    direction LR
-    G[🖥️ 클라이언트<br/>질문 입력] --> H[/ask_bot<br/>엔드포인트/]
-    H --> I[🧠 FAISS<br/>문서 유사도 검색]
-    I --> J[🚀 ChatGPT 응답<br/>(gpt-3.5-turbo)]
-    J --> K[🖥️ 클라이언트<br/>답변 표시]
-  end
+**Patent Judge Chatbot** 은 두 가지 핵심 기능을 제공합니다:
+
+1. **판례 검색 챗봇**  
+   - 사용자가 상표권 침해 판례에 대해 질문하면,  
+   - 미리 크롤링하고 색인한 판례 데이터(텍스트)를 기반으로  
+   - FAISS 벡터 검색 + ChatGPT(gpt-3.5-turbo)를 이용해  
+   - 자연어 답변을 생성합니다.
+
+2. **이미지 유사도 검사**  
+   - 사용자가 웹 UI에서 이미지를 업로드하면,  
+   - 미리 크롤링해 저장한 상표 이미지 데이터베이스(`static/find_similar_images/`)와  
+   - ResNet(특히 ResNet50) 기반 특징 추출 + 코사인 유사도 계산을 수행하여  
+   - 유사도가 높은 상위 N개 이미지를 찾아줍니다.  
+
+---
+
+## 🔍 배경 및 필요성
+
+- **판례 조사 시간 단축**  
+  - 전통적으로 판례 검색은 키워드 매칭 위주로,  
+  - 방대한 문서를 일일이 스크롤·필터링해야 합니다.  
+  - 벡터 검색(FAISS)과 LLM 기반 요약·답변을 결합해  
+    관련 판례를 빠르고 정확하게 제공합니다.
+
+- **시각적 유사도 자동화**  
+  - 상표권 침해 여부 판단 시,  
+  - 디자인(로고·마크) 간 유사도 검토가 필수적이지만,  
+  - 수동 비교는 주관적이고 시간이 많이 소모됩니다.  
+  - ResNet50 기반 특징 벡터를 활용해  
+    객관적이고 정량적인 유사도 점수를 제공합니다.
+
+- **법률 업무 지원 강화**  
+  - 법률 전문가나 브랜드 담당자가  
+  - 빠르게 “유사 판례”와 “유사 디자인”을 확인하여  
+  - 의사결정과 리스크 관리에 활용할 수 있습니다.
+
+---
+
+## ⚙️ 주요 기술 스택
+
+- **백엔드**: Python, Flask  
+- **벡터 검색**: FAISS + OpenAIEmbeddings  
+- **LLM 통합**: OpenAI Chat API (gpt-3.5-turbo)  
+- **이미지 처리**: PyTorch, torchvision(ResNet50), PIL  
+- **프론트엔드**: HTML/CSS/JavaScript (AJAX, Chat UI)  
+
+---
