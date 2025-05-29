@@ -1,4 +1,4 @@
-flowchart LR
+flowchart TD
   %% 이미지 업로드 & 유사도 검색 흐름
   subgraph IMG["📸 이미지 업로드 & 유사도 검색"]
     direction LR
